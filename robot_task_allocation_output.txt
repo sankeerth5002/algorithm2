@@ -1,0 +1,82 @@
+TASK ALLOCATION FOR COLLABORATIVE ROBOTS
+Algorithm Design Strategy Used: Dynamic Programming with Memoization
+
+1. List of Robots with Capabilities / Capacities
+Robot | Capacity | Capabilities            
+------+----------+-------------------------
+R1    | 2        | Inspect, Pick, Weld     
+R2    | 2        | Assemble, Paint, Pick   
+R3    | 1        | Assemble, Inspect, Paint
+
+2. List of Tasks
+Task | Required Skill
+-----+---------------
+T1   | Pick          
+T2   | Weld          
+T3   | Inspect       
+T4   | Assemble      
+T5   | Paint         
+
+3. Cost / Time Matrix
+Task | R1  | R2  | R3 
+-----+-----+-----+----
+T1   | 6   | 4   | INF
+T2   | 5   | INF | INF
+T3   | 4   | INF | 3  
+T4   | INF | 7   | 5  
+T5   | INF | 6   | 4  
+
+4. Possible Allocations Considered
+Step | Task | Type     | Robot | Cost | Remaining Capacity Before | Feasible
+-----+------+----------+-------+------+---------------------------+---------
+1    | T1   | Pick     | R1    | 6    | (2, 2, 1)                 | Yes     
+2    | T2   | Weld     | R1    | 5    | (1, 2, 1)                 | Yes     
+3    | T3   | Inspect  | R1    | 4    | (0, 2, 1)                 | No      
+4    | T3   | Inspect  | R2    | INF  | (0, 2, 1)                 | No      
+5    | T3   | Inspect  | R3    | 3    | (0, 2, 1)                 | Yes     
+6    | T4   | Assemble | R1    | INF  | (0, 2, 0)                 | No      
+7    | T4   | Assemble | R2    | 7    | (0, 2, 0)                 | Yes     
+8    | T5   | Paint    | R1    | INF  | (0, 1, 0)                 | No      
+9    | T5   | Paint    | R2    | 6    | (0, 1, 0)                 | Yes     
+10   | T5   | Paint    | R3    | 4    | (0, 1, 0)                 | No      
+11   | T4   | Assemble | R3    | 5    | (0, 2, 0)                 | No      
+12   | T2   | Weld     | R2    | INF  | (1, 2, 1)                 | No      
+13   | T2   | Weld     | R3    | INF  | (1, 2, 1)                 | No      
+14   | T1   | Pick     | R2    | 4    | (2, 2, 1)                 | Yes     
+15   | T2   | Weld     | R1    | 5    | (2, 1, 1)                 | Yes     
+16   | T3   | Inspect  | R1    | 4    | (1, 1, 1)                 | Yes     
+17   | T4   | Assemble | R1    | INF  | (0, 1, 1)                 | No      
+18   | T4   | Assemble | R2    | 7    | (0, 1, 1)                 | Yes     
+19   | T5   | Paint    | R1    | INF  | (0, 0, 1)                 | No      
+20   | T5   | Paint    | R2    | 6    | (0, 0, 1)                 | No      
+21   | T5   | Paint    | R3    | 4    | (0, 0, 1)                 | Yes     
+22   | T4   | Assemble | R3    | 5    | (0, 1, 1)                 | Yes     
+23   | T3   | Inspect  | R2    | INF  | (1, 1, 1)                 | No      
+24   | T3   | Inspect  | R3    | 3    | (1, 1, 1)                 | Yes     
+25   | T4   | Assemble | R1    | INF  | (1, 1, 0)                 | No      
+26   | T4   | Assemble | R2    | 7    | (1, 1, 0)                 | Yes     
+27   | T5   | Paint    | R1    | INF  | (1, 0, 0)                 | No      
+28   | T5   | Paint    | R2    | 6    | (1, 0, 0)                 | No      
+29   | T5   | Paint    | R3    | 4    | (1, 0, 0)                 | No      
+30   | T4   | Assemble | R3    | 5    | (1, 1, 0)                 | No      
+31   | T2   | Weld     | R2    | INF  | (2, 1, 1)                 | No      
+32   | T2   | Weld     | R3    | INF  | (2, 1, 1)                 | No      
+33   | T1   | Pick     | R3    | INF  | (2, 2, 1)                 | No      
+
+5. Final Optimal Task Allocation
+Task | Assigned Robot | Cost / Time
+-----+----------------+------------
+T1   | R2             | 4          
+T2   | R1             | 5          
+T3   | R1             | 4          
+T4   | R2             | 7          
+T5   | R3             | 4          
+
+6. Total Minimum Execution Time / Cost = 24
+
+7. Time Complexity
+For R robots and capacities c1, c2, ..., cR with T tasks:
+Time Complexity = O(T * R * Π(ci + 1))
+Space Complexity = O(T * Π(ci + 1))
+For this data set: T = 5, R = 3, capacities = (2, 2, 1),
+Approximate DP state count = (T + 1) * Π(ci + 1) = 108.
